@@ -40,7 +40,6 @@ def register(login, password):
         raise ValueError("Введите логин и пароль от 6 символов")
     if run("SELECT id FROM users WHERE login=?", login):
         raise ValueError("Такой логин уже занят")
-    # первый пользователь становится администратором
     role = "manager" if run("SELECT id FROM users") else "admin"
     run("INSERT INTO users(login, hash, role) VALUES(?,?,?)",
         login, make_hash(password), role)
