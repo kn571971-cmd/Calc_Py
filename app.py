@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS rentals(
 
 
 def run(sql, *args):
-    with db:  # commit или rollback
+    with db:  
         return db.execute(sql, args).fetchall()
 
 
